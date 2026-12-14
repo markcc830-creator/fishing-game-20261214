@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a lantern-lit fishing game</title>
+<meta name="description" content="Fish a lantern-lit lake from dawn to moonrise: cast into the deep lane, strike on the plunge, reel against the tension bar, upgrade your tackle and fill the almanac.">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 0%, #1d3a4a 0%, #0a1826 70%);
+    display: grid; place-items: center;
+    font-family: system-ui, sans-serif;
+  }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    display: block;
+    touch-action: none;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"
+  aria-label="Lantern Tide fishing game: aim with the mouse, hold space to charge a cast, strike when the bobber plunges, hold to reel while watching the tension bar"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
